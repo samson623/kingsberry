@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kingsberry Health & Wellness | Handcrafted Herbal Teas & Natural Soaps</title>
+  <meta name="description"
+    content="Discover handcrafted herbal teas and nourishing natural soaps. Small-batch wellness products made with love. Shop Kingsberry Health today." />
+  <meta name="keywords" content="herbal tea, natural soap, wellness, organic, health, hibiscus tea, black soap" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            'display': ['Playfair Display', 'Georgia', 'serif'],
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#faf8f5',
+            sage: { DEFAULT: '#7c9a82', light: '#a8c4ae' },
+            forest: { DEFAULT: '#2d5a47', deep: '#1a3d2f' },
+            terracotta: '#c77b58',
+            gold: { DEFAULT: '#d4a574', light: '#e8c9a0' },
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen">
+  <!-- ═══════════════════════════════════════════════════════════════
+       HEADER
+       ═══════════════════════════════════════════════════════════════ -->
+  <header id="main-header" class="header-float glass border border-stroke">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="flex h-16 items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="inline-flex items-center gap-3 group">
+          <img src="LOGO.png" alt="Kingsberry Logo"
+            class="h-11 w-auto rounded-xl shadow-md transition-transform duration-300 group-hover:scale-105">
+          <div class="hidden sm:block">
+            <span class="font-display text-xl font-bold tracking-tight">Kingsberry</span>
+            <span class="block text-xs text-[color:var(--muted)] -mt-0.5">Health & Wellness</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#about" class="nav-link">Our Story</a>
+          <a href="#products" class="nav-link">Products</a>
+          <a href="#testimonials" class="nav-link">Reviews</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle"
+            class="relative w-10 h-10 rounded-xl ring-1 ring-stroke flex items-center justify-center text-[color:var(--text)] hover:bg-[var(--card)] transition-all duration-300">
+            <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+            <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          </button>
+
+          <!-- Cart Button -->
+          <button id="cart-toggle"
+            class="relative w-10 h-10 rounded-xl ring-1 ring-stroke flex items-center justify-center text-[color:var(--text)] hover:bg-[var(--card)] transition-all duration-300">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-count"
+              class="absolute -top-1 -right-1 w-5 h-5 bg-forest text-white text-xs font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+
+          <!-- Mobile Menu -->
+          <button id="mobile-menu-button"
+            class="md:hidden w-10 h-10 rounded-xl ring-1 ring-stroke flex items-center justify-center">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="md:hidden hidden border-t ring-stroke" style="background:var(--card)">
+      <div class="mx-auto max-w-7xl px-6 py-4 grid gap-1 text-sm font-medium">
+        <a href="#about" class="rounded-xl px-4 py-3 hover:bg-[var(--stroke)] transition-colors">Our Story</a>
+        <a href="#products" class="rounded-xl px-4 py-3 hover:bg-[var(--stroke)] transition-colors">Products</a>
+        <a href="#testimonials" class="rounded-xl px-4 py-3 hover:bg-[var(--stroke)] transition-colors">Reviews</a>
+        <a href="#contact" class="rounded-xl px-4 py-3 hover:bg-[var(--stroke)] transition-colors">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════════
+         HERO SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=1920&auto=format&fit=crop"
+          alt="Herbal tea in a calm natural setting" loading="eager" />
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Handcrafted with Love</span>
+        </div>
+
+        <h1 class="font-display">Vegetation is Our<br>Medication</h1>
+
+        <p class="hero-subtitle">
+          Plant-powered teas and simple soaps crafted for everyday wellness.
+          Small-batch, lovingly made in Houston, Texas.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#products" class="btn-primary">
+            <span>Shop Bestsellers</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a href="#about" class="btn-secondary" style="color:white; border-color:rgba(255,255,255,0.3);">
+            <span>Our Story</span>
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <div class="hero-features">
+          <span class="hero-feature">
+            <i data-lucide="leaf" class="w-4 h-4"></i>
+            100% Natural
+          </span>
+          <span class="hero-feature">
+            <i data-lucide="hand-heart" class="w-4 h-4"></i>
+            Small Batch
+          </span>
+          <span class="hero-feature">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Quality Guaranteed
+          </span>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator">
+        <i data-lucide="mouse" class="w-6 h-6"></i>
+        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ABOUT SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Images -->
+          <div class="about-images reveal">
+            <div class="about-image-main">
+              <img
+                src="https://images.pexels.com/photos/6694167/pexels-photo-6694167.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1200&fit=crop"
+                alt="Herbal apothecary tools and dried herbs" loading="lazy">
+            </div>
+            <div class="about-image-grid">
+              <div class="about-image-thumb">
+                <img
+                  src="https://images.pexels.com/photos/16244100/pexels-photo-16244100.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop"
+                  alt="Natural handmade soap bars" loading="lazy">
+              </div>
+              <div class="about-image-thumb">
+                <img
+                  src="https://images.pexels.com/photos/29437360/pexels-photo-29437360.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop"
+                  alt="Herbal tea brewing in a glass teapot" loading="lazy">
+              </div>
+              <div class="about-image-thumb">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Dried_roselle.jpg"
+                  alt="Dried hibiscus (roselle) petals" loading="lazy"
+                  onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://upload.wikimedia.org/wikipedia/commons/4/44/Hibiscus_sabdariffa_dried.jpg';}">
+              </div>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="about-content reveal reveal-delay-2">
+            <h2 class="font-display">Rooted in Herbs.<br><span class="text-gradient">Backed by Care.</span></h2>
+            <p>
+              We craft simple wellness staples — vibrant herbal teas and honest soap — designed to help you feel
+              balanced every day.
+              Each product is thoughtfully sourced from trusted farmers and packaged with love in our Houston kitchen.
+            </p>
+
+            <!-- Stats -->
+            <div class="stats-bar">
+              <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Happy Customers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Natural Ingredients</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Signature Products</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a href="#products" class="btn-primary">
+                <span>Shop All</span>
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" class="btn-secondary">
+                <span>Contact Us</span>
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PRODUCTS SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="products" class="products-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="font-display">Kingsberry <span class="text-gradient">Health Products</span></h2>
+          <p>Shop customer favorites crafted with care.</p>
+        </div>
+
+        <div class="products-grid stagger-children">
+          <!-- Black Soap -->
+          <article class="product-card" data-product="black-soap" data-price="5.00">
+            <div class="product-image-container">
+              <img src="black_soap_shea.png" alt="Black Soap with Shea Butter & Vitamin E" class="product-image"
+                loading="lazy" />
+              <div class="product-placeholder">
+                <div class="flex flex-col items-center gap-2">
+                  <i data-lucide="package" class="h-8 w-8"></i>
+                  <span class="font-semibold">Black Soap</span>
+                </div>
+              </div>
+              <span class="product-badge">From Ghana</span>
+              <button class="wishlist-btn" aria-label="Add to wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="black-soap">Quick View</button>
+              </div>
+            </div>
+            <div class="product-content">
+              <h3>Black Soap w/ Shea Butter & Vitamin E</h3>
+              <p class="product-description">Premium Ghanaian formula. Helps with pimples, psoriasis, eczema, and scars.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$5.00</span>
+                <button class="btn-cart" data-product="black-soap">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  <span>Add</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blue Butterfly Tea -->
+          <article class="product-card" data-product="blue-butterfly" data-price="20.00">
+            <div class="product-image-container">
+              <img src="blue_butterfly_agave.png" alt="Blue Butterfly Tea Bags with Agave" class="product-image"
+                loading="lazy" />
+              <div class="product-placeholder">
+                <div class="flex flex-col items-center gap-2">
+                  <i data-lucide="coffee" class="h-8 w-8"></i>
+                  <span class="font-semibold">Blue Butterfly Tea</span>
+                </div>
+              </div>
+              <button class="wishlist-btn" aria-label="Add to wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="blue-butterfly">Quick View</button>
+              </div>
+            </div>
+            <div class="product-content">
+              <h3>Blue Butterfly Tea Bags w/ Agave</h3>
+              <p class="product-description">A vibrant, color-changing brew with antioxidant properties and natural
+                sweetness.</p>
+              <div class="product-footer">
+                <span class="product-price">$20.00</span>
+                <button class="btn-cart" data-product="blue-butterfly">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  <span>Add</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Jamaican Hibiscus Tea -->
+          <article class="product-card" data-product="hibiscus-tea" data-price="20.00">
+            <div class="product-image-container">
+              <img src="jamaican_hibiscus_agave.png" alt="Jamaican Hibiscus Tea Bags with Agave" class="product-image"
+                loading="lazy" />
+              <div class="product-placeholder">
+                <div class="flex flex-col items-center gap-2">
+                  <i data-lucide="flower" class="h-8 w-8"></i>
+                  <span class="font-semibold">Hibiscus Tea</span>
+                </div>
+              </div>
+              <button class="wishlist-btn" aria-label="Add to wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="hibiscus-tea">Quick View</button>
+              </div>
+            </div>
+            <div class="product-content">
+              <h3>Jamaican Hibiscus Tea Bags w/ Agave</h3>
+              <p class="product-description">Naturally lowers blood pressure, regulates cholesterol, and stimulates hair
+                growth.</p>
+              <div class="product-footer">
+                <span class="product-price">$20.00</span>
+                <button class="btn-cart" data-product="hibiscus-tea">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  <span>Add</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kingsberry Detox -->
+          <article class="product-card" data-product="detox-elixir" data-price="30.00">
+            <div class="product-image-container">
+              <img src="kingsberry_detox_elixir.png" alt="Kingsberry Detox Elixir" class="product-image"
+                loading="lazy" />
+              <div class="product-placeholder">
+                <div class="flex flex-col items-center gap-2">
+                  <i data-lucide="heart-pulse" class="h-8 w-8"></i>
+                  <span class="font-semibold">Detox Elixir</span>
+                </div>
+              </div>
+              <span class="product-badge right">Best Seller</span>
+              <button class="wishlist-btn" aria-label="Add to wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="detox-elixir">Quick View</button>
+              </div>
+            </div>
+            <div class="product-content">
+              <h3>Kingsberry Detox Elixir</h3>
+              <p class="product-description">Powerful blend with Hibiscus, Dandelion, and Senna to cleanse the
+                intestine, liver, and colon.</p>
+              <div class="product-footer">
+                <span class="product-price">$30.00</span>
+                <button class="btn-cart" data-product="detox-elixir">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  <span>Add</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         TESTIMONIALS SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="testimonials" class="testimonials-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="font-display">What Our <span class="text-gradient">Customers Say</span></h2>
+          <p>Real reviews from real people who love Kingsberry.</p>
+        </div>
+
+        <div class="testimonials-grid stagger-children">
+          <!-- Testimonial 1 -->
+          <blockquote class="testimonial-card">
+            <div class="testimonial-stars">
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+            </div>
+            <p class="testimonial-text">"The hibiscus tea is absolutely amazing — tastes great and genuinely makes me
+              feel better. I've been ordering monthly for 6 months now!"</p>
+            <footer class="testimonial-author">
+              <div class="testimonial-avatar">J</div>
+              <div>
+                <div class="testimonial-name">Jasmine W.</div>
+                <div class="testimonial-badge">
+                  <i data-lucide="badge-check" class="w-3 h-3"></i>
+                  Verified Buyer
+                </div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <!-- Testimonial 2 -->
+          <blockquote class="testimonial-card">
+            <div class="testimonial-stars">
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+            </div>
+            <p class="testimonial-text">"Clean design, incredibly fast shipping, and the quality is unmatched. The black
+              soap cleared up my skin in just 2 weeks. Highly recommend!"</p>
+            <footer class="testimonial-author">
+              <div class="testimonial-avatar">A</div>
+              <div>
+                <div class="testimonial-name">Andre M.</div>
+                <div class="testimonial-badge">
+                  <i data-lucide="badge-check" class="w-3 h-3"></i>
+                  Verified Buyer
+                </div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <!-- Testimonial 3 -->
+          <blockquote class="testimonial-card">
+            <div class="testimonial-stars">
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+              <i data-lucide="star" class="fill-current"></i>
+            </div>
+            <p class="testimonial-text">"This has become my go-to evening tea. The detox blend is gentle yet effective.
+              Love supporting a small business with such quality products."</p>
+            <footer class="testimonial-author">
+              <div class="testimonial-avatar">T</div>
+              <div>
+                <div class="testimonial-name">Taylor R.</div>
+                <div class="testimonial-badge">
+                  <i data-lucide="badge-check" class="w-3 h-3"></i>
+                  Verified Buyer
+                </div>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         NEWSLETTER SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="newsletter" class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-content reveal">
+          <h2 class="font-display">Get Wellness Tips & <span class="text-gradient">Exclusive Offers</span></h2>
+          <p class="text-[color:var(--muted)] mt-2">Join our email list for recipes, health tips, and subscriber-only
+            discounts.</p>
+
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" required placeholder="Enter your email address" class="newsletter-input">
+            <button type="submit" class="btn-primary">
+              <span>Subscribe</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <div class="newsletter-incentive">
+            <i data-lucide="gift" class="w-4 h-4"></i>
+            <span>Get 10% off your first order!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTACT SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="font-display">Get in <span class="text-gradient">Touch</span></h2>
+          <p>Have questions or ready to place an order? We're here to help.</p>
+        </div>
+
+        <div class="contact-cards">
+          <div class="contact-card reveal">
+            <i data-lucide="phone"></i>
+            <p class="label">Call or Text</p>
+            <a href="tel:713-382-6599">713-382-6599</a>
+            <p class="text-xs mt-2 text-[color:var(--muted)]">Usually responds within 2 hours</p>
+          </div>
+          <div class="contact-card reveal reveal-delay-1">
+            <i data-lucide="mail"></i>
+            <p class="label">Email Us</p>
+            <a href="mailto:kingsberryhealth@gmail.com">kingsberryhealth@gmail.com</a>
+            <p class="text-xs mt-2 text-[color:var(--muted)]">We reply within 24 hours</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="flex items-center gap-3">
+            <img src="LOGO.png" alt="Kingsberry Logo" class="h-12 w-auto rounded-xl shadow-md">
+            <div>
+              <span class="font-display text-xl font-bold">Kingsberry</span>
+              <span class="block text-xs text-[color:var(--muted)]">Health & Wellness</span>
+            </div>
+          </div>
+          <p class="max-w-xs mt-4">Handcrafted herbal teas and natural soaps for everyday wellness. Made with love in
+            Houston, Texas.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Shop -->
+        <div class="footer-column">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="#products">All Products</a></li>
+            <li><a href="#products">Herbal Teas</a></li>
+            <li><a href="#products">Natural Soaps</a></li>
+            <li><a href="#products">Detox Blends</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Kingsberry Health & Wellness. All Rights Reserved.</p>
+        <div class="flex items-center gap-3 text-sm text-[color:var(--muted)]">
+          <span>Made with <i data-lucide="heart" class="w-4 h-4 inline text-terracotta"></i> in Houston, TX</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CART DRAWER
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3 class="font-display">Your Cart</h3>
+      <button id="cart-close" class="cart-close" aria-label="Close cart">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <i data-lucide="shopping-bag"></i>
+        <p class="font-semibold mt-2">Your cart is empty</p>
+        <p class="text-sm">Add some products to get started!</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span class="amount" id="cart-total">$0.00</span>
+      </div>
+      <button class="checkout-btn">
+        <span>Proceed to Checkout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       QUICK VIEW MODAL
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-image">
+        <img id="modal-product-image" src="" alt="Product">
+        <button id="modal-close" class="modal-close" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="modal-details">
+        <h2 id="modal-product-name" class="font-display">Product Name</h2>
+        <div class="price" id="modal-product-price">$0.00</div>
+        <p class="description" id="modal-product-description">Product description goes here.</p>
+
+        <div class="modal-qty">
+          <label>Quantity:</label>
+          <div class="qty-selector">
+            <button id="modal-qty-minus" type="button">
+              <i data-lucide="minus" class="w-4 h-4"></i>
+            </button>
+            <span id="modal-qty">1</span>
+            <button id="modal-qty-plus" type="button">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="modal-add-to-cart" class="btn-primary flex-1">
+            <span>Add to Cart</span>
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SCRIPTS
+       ═══════════════════════════════════════════════════════════════ -->
+  <script src="script.js" defer></script>
+</body>
+
+</html>

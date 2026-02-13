@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --brand: #0ea5e9; }
+a { color: var(--brand); }
+.container { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+.card { background: white; box-shadow: 0 6px 16px rgba(2,6,23,0.08); border-radius: 0.75rem; padding: 1rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: #0ea5e9; color: white; }
+.btn:hover { background: #0284c7; }

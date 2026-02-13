@@ -1,0 +1,17 @@
+{
+    "name": "kingsberry-health",
+    "version": "1.0.0",
+    "description": "Kingsberry Health & Wellness - Handcrafted Herbal Teas & Natural Soaps",
+    "scripts": {
+        "dev": "npx -y serve . -l 4000",
+        "start": "npx -y serve . -l 4000"
+    },
+    "keywords": [
+        "health",
+        "wellness",
+        "herbal-tea",
+        "soap"
+    ],
+    "author": "Kingsberry Health",
+    "license": "MIT"
+}

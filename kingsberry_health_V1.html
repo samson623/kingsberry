@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kingsberry Health & Wellness</title>
+  <meta name="description" content="Handcrafted herbal teas and nourishing soaps. Natural, small-batch wellness from Kingsberry Health." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    :root { --bg-light:#f7fafc; --text-light:#0f172a; --muted-light:#475569; --card-light:#ffffff; --stroke-light:#e2e8f0; --primary-light:#166534; --accent-light:#16a34a; --bg-dark:#0b0f14; --text-dark:#e2e8f0; --muted-dark:#94a3b8; --card-dark:#0f1720; --stroke-dark:#1f2937; --primary-dark:#22c55e; --accent-dark:#4ade80; }
+    html.light { --bg:var(--bg-light); --text:var(--text-light); --muted:var(--muted-light); --card:var(--card-light); --stroke:var(--stroke-light); --primary:var(--primary-light); --accent:var(--accent-light); }
+    html.dark  { --bg:var(--bg-dark);  --text:var(--text-dark);  --muted:var(--muted-dark);  --card:var(--card-dark);  --stroke:var(--stroke-dark);  --primary:var(--primary-dark);  --accent:var(--accent-dark); }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial; background:var(--bg); color:var(--text); }
+    .glass { background: rgba(255,255,255,.65); }
+    html.dark .glass { background: rgba(15,23,32,.55); }
+    @supports (backdrop-filter: blur(10px)) { .glass { backdrop-filter: blur(10px); } }
+    .ring-stroke { border-color: var(--stroke); }
+    ::-webkit-scrollbar{ width:10px } ::-webkit-scrollbar-track{ background:var(--stroke) } ::-webkit-scrollbar-thumb{ background:linear-gradient(180deg,var(--primary),var(--accent)); border-radius:999px }
+
+    /* Uniform Product Card Heights */
+    .product-card { display:flex; flex-direction:column; height:100%; }
+    .product-card .product-content { flex:1; display:flex; flex-direction:column; }
+    .product-card .product-description { flex:1; margin-top:.25rem; }
+
+    /* Styled Placeholders */
+    .product-image-container { position:relative; height:14rem; overflow:hidden; border-radius:1rem; }
+    .product-placeholder { position:absolute; inset:0; background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); display:flex; align-items:center; justify-content:center; color:#64748b; font-weight:600; font-size:14px; text-align:center; border:2px dashed #cbd5e1; transition:.3s; z-index:1; }
+    html.dark .product-placeholder { background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#94a3b8; border-color:#475569; }
+    .product-placeholder:hover { border-color:var(--primary); background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%); transform:scale(1.02); }
+    html.dark .product-placeholder:hover { background:linear-gradient(135deg,#064e3b 0%,#065f46 100%); }
+    .product-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .3s; z-index:2; }
+    .group:hover .product-image { transform:scale(1.05); }
+    .product-image-container .product-image:not([style*="display: none"]) + .product-placeholder { display:none; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- HEADER -->
+  <header class="fixed inset-x-0 top-0 z-50 glass border-b ring-stroke">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-2">
+          <span class="inline-grid h-9 w-9 place-items-center rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[var(--primary)] text-white shadow-md">KB</span>
+          <span class="text-lg font-extrabold tracking-tight">Kingsberry Health</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm" style="color:var(--muted)">
+          <a href="#about" class="hover:text-[var(--accent)] transition-colors">About</a>
+          <a href="#products" class="hover:text-[var(--accent)] transition-colors">Products</a>
+          <a href="#testimonials" class="hover:text-[var(--accent)] transition-colors">Testimonials</a>
+          <a href="#contact" class="hover:text-[var(--accent)] transition-colors">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button id="theme-toggle" class="rounded-xl p-2 ring-1 ring-stroke text-[color:var(--text)] hover:scale-105 transition"><i data-lucide="sun" class="block dark:hidden"></i><i data-lucide="moon" class="hidden dark:block"></i></button>
+          <button id="mobile-menu-button" class="md:hidden rounded-xl p-2 ring-1 ring-stroke"><i data-lucide="menu"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden border-t ring-stroke" style="background:var(--card)">
+      <div class="mx-auto max-w-7xl px-6 py-3 grid gap-2 text-sm" style="color:var(--muted)">
+        <a href="#about" class="rounded-lg px-3 py-2 hover:bg-[var(--stroke)]">About</a>
+        <a href="#products" class="rounded-lg px-3 py-2 hover:bg-[var(--stroke)]">Products</a>
+        <a href="#testimonials" class="rounded-lg px-3 py-2 hover:bg-[var(--stroke)]">Testimonials</a>
+        <a href="#contact" class="rounded-lg px-3 py-2 hover:bg-[var(--stroke)]">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20">
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10">
+        <img class="h-[70vh] w-full object-cover" src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=1920&auto=format&fit=crop" alt="Herbal tea in a calm natural setting" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-[color:var(--bg)]"></div>
+      </div>
+      <div class="mx-auto max-w-7xl px-6 py-24 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white drop-shadow">Vegetation is Our Medication</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base md:text-lg text-white/90">Plant-powered teas and simple soap crafted for everyday wellness. Small-batch, lovingly made.</p>
+        <div class="mt-8 flex items-center justify-center gap-3">
+          <a href="#products" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--primary)] px-6 py-3 font-semibold text-white shadow-lg shadow-black/10 transition hover:scale-[1.02]">Shop bestsellers <i data-lucide="arrow-right"></i></a>
+          <a href="#about" class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold ring-1 ring-stroke text-[color:var(--text)] hover:bg-[var(--stroke)]">Our story</a>
+        </div>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-slate-800 ring-1 ring-black/5 backdrop-blur dark:bg-white/10 dark:text-slate-100"><i data-lucide="leaf" class="h-4 w-4"></i> Natural ingredients</span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-slate-800 ring-1 ring-black/5 backdrop-blur dark:bg-white/10 dark:text-slate-100"><i data-lucide="sparkles" class="h-4 w-4"></i> Small batch</span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-slate-800 ring-1 ring-black/5 backdrop-blur dark:bg-white/10 dark:text-slate-100"><i data-lucide="badge-check" class="h-4 w-4"></i> Quality guaranteed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-20">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 md:grid-cols-2">
+        <div class="grid gap-4">
+          <!-- ONLY the four SRCs below were ever changed in this file -->
+          <img src="https://images.pexels.com/photos/6694167/pexels-photo-6694167.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1200&fit=crop" alt="Herbal apothecary tools and dried herbs" class="h-80 w-full rounded-3xl object-cover shadow-xl ring-1 ring-stroke">
+          <div class="grid grid-cols-3 gap-3">
+            <img src="https://images.pexels.com/photos/16244100/pexels-photo-16244100.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop" alt="Natural handmade soap bars" class="h-28 w-full rounded-2xl object-cover ring-1 ring-stroke">
+            <img src="https://images.pexels.com/photos/29437360/pexels-photo-29437360.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop" alt="Herbal tea brewing in a glass teapot" class="h-28 w-full rounded-2xl object-cover ring-1 ring-stroke">
+            <!-- HIBISCUS PETALS ONLY (no teapot). Primary + robust fallbacks. -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Dried_roselle.jpg" alt="Dried hibiscus (roselle) petals" class="h-28 w-full rounded-2xl object-cover ring-1 ring-stroke" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://upload.wikimedia.org/wikipedia/commons/4/44/Hibiscus_sabdariffa_dried.jpg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='https://upload.wikimedia.org/wikipedia/commons/1/17/Hibiscus_Sabdariffa_calyxes.jpg';}else if(this.dataset.f==='2'){this.dataset.f='3';this.src='/mnt/data/hibiscus.png';}else{this.src='/mnt/data/PRODUCT.png';}">
+          </div>
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Rooted in herbs. Backed by care.</h2>
+          <p class="mt-4 text-[color:var(--muted)]">We craft simple wellness staples — vibrant herbal teas and honest soap — designed to help you feel balanced every day. Thoughtfully sourced and packaged with love.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#products" class="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-semibold text-white shadow transition hover:brightness-110">Shop all <i data-lucide="shopping-bag" class="h-4 w-4"></i></a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold ring-1 ring-stroke hover:bg-[var(--stroke)]">Contact us <i data-lucide="mail" class="h-4 w-4"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="py-20" style="background:var(--card)">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="text-center">
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Kingsberry Health Products</h2>
+          <p class="mt-2 text-[color:var(--muted)]">Shop customer favorites crafted with care.</p>
+        </div>
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Black Soap -->
+          <article class="product-card group rounded-3xl border p-3 transition hover:-translate-y-1 hover:shadow-xl ring-stroke" style="background:var(--card)">
+            <div class="relative">
+              <div class="product-image-container">
+                <img src="https://storage.googleapis.com/generativeai-assets/user_uploaded_images/46p/46py5a363717/original_46py5a363717.png" alt="Black Soap with Shea Butter & Vitamin E" class="product-image" loading="lazy" onerror="this.style.display='none'" />
+                <div class="product-placeholder"><div class="flex flex-col items-center gap-2"><i data-lucide="package" class="h-8 w-8"></i><span class="font-semibold">Black Soap Image</span><span class="text-xs opacity-70">Premium Ghanaian Formula</span></div></div>
+              </div>
+              <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-slate-800 ring-1 ring-black/5 dark:bg-white/10 dark:text-white z-10">From Ghana</span>
+            </div>
+            <div class="product-content p-3">
+              <h3 class="font-bold">Black Soap w/ Shea Butter & Vitamin E</h3>
+              <p class="product-description text-sm text-[color:var(--muted)]">From Ghana. Helps with pimples, psoriasis, eczema, and scars.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-lg font-extrabold bg-gradient-to-r from-[var(--accent)] to-[var(--primary)] bg-clip-text text-transparent">$5.00 USD</span>
+                <button class="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-white hover:brightness-110"><i data-lucide="shopping-cart" class="h-4 w-4"></i>Add</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blue Butterfly Tea -->
+          <article class="product-card group rounded-3xl border p-3 transition hover:-translate-y-1 hover:shadow-xl ring-stroke" style="background:var(--card)">
+            <div class="relative">
+              <div class="product-image-container">
+                <img src="https://storage.googleapis.com/generativeai-assets/user_uploaded_images/46p/46py5a363717/crop_1_46py5a363717.png" alt="Blue Butterfly Tea Bags with Agave" class="product-image" loading="lazy" onerror="this.style.display='none'" />
+                <div class="product-placeholder"><div class="flex flex-col items-center gap-2"><i data-lucide="coffee" class="h-8 w-8"></i><span class="font-semibold">Blue Butterfly Tea</span><span class="text-xs opacity-70">Color-Changing Magic</span></div></div>
+              </div>
+            </div>
+            <div class="product-content p-3">
+              <h3 class="font-bold">Blue Butterfly Tea Bags w/ Agave</h3>
+              <p class="product-description text-sm text-[color:var(--muted)]">A vibrant, color-changing brew with antioxidant properties and natural sweetness.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-lg font-extrabold bg-gradient-to-r from-[var(--accent)] to-[var(--primary)] bg-clip-text text-transparent">$20.00 USD</span>
+                <button class="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-white hover:brightness-110"><i data-lucide="shopping-cart" class="h-4 w-4"></i>Add</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Jamaican Hibiscus Tea -->
+          <article class="product-card group rounded-3xl border p-3 transition hover:-translate-y-1 hover:shadow-xl ring-stroke" style="background:var(--card)">
+            <div class="relative">
+              <div class="product-image-container">
+                <img src="https://storage.googleapis.com/generativeai-assets/user_uploaded_images/46p/46py5a363717/crop_2_46py5a363717.png" alt="Jamaican Hibiscus Tea Bags with Agave" class="product-image" loading="lazy" onerror="this.style.display='none'" />
+                <div class="product-placeholder"><div class="flex flex-col items-center gap-2"><i data-lucide="flower" class="h-8 w-8"></i><span class="font-semibold">Hibiscus Tea</span><span class="text-xs opacity-70">Heart Health Blend</span></div></div>
+              </div>
+            </div>
+            <div class="product-content p-3">
+              <h3 class="font-bold">Jamaican Hibiscus Tea Bags w/ Agave</h3>
+              <p class="product-description text-sm text-[color:var(--muted)]">Naturally lowers blood pressure, regulates cholesterol, and stimulates hair growth.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-lg font-extrabold bg-gradient-to-r from-[var(--accent)] to-[var(--primary)] bg-clip-text text-transparent">$20.00 USD</span>
+                <button class="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-white hover:brightness-110"><i data-lucide="shopping-cart" class="h-4 w-4"></i>Add</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kingsberry Detox -->
+          <article class="product-card group rounded-3xl border p-3 transition hover:-translate-y-1 hover:shadow-xl ring-stroke" style="background:var(--card)">
+            <div class="relative">
+              <div class="product-image-container">
+                <img src="https://storage.googleapis.com/generativeai-assets/user_uploaded_images/46p/46py5a363717/crop_3_46py5a363717.png" alt="Kingsberry Detox Elixir" class="product-image" loading="lazy" onerror="this.style.display='none'" />
+                <div class="product-placeholder"><div class="flex flex-col items-center gap-2"><i data-lucide="heart-pulse" class="h-8 w-8"></i><span class="font-semibold">Detox Elixir</span><span class="text-xs opacity-70">Complete Cleanse</span></div></div>
+              </div>
+              <span class="absolute right-3 top-3 rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-slate-800 ring-1 ring-black/5 dark:bg-white/10 dark:text-white z-10">100% Guaranteed</span>
+            </div>
+            <div class="product-content p-3">
+              <h3 class="font-bold">Kingsberry Detox</h3>
+              <p class="product-description text-sm text-[color:var(--muted)]">Elixir with Hibiscus, Dandelion, and Senna to clean the large intestine, liver, and colon.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-lg font-extrabold bg-gradient-to-r from-[var(--accent)] to-[var(--primary)] bg-clip-text text-transparent">$30.00 USD</span>
+                <button class="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-white hover:brightness-110"><i data-lucide="shopping-cart" class="h-4 w-4"></i>Add</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-20">
+      <div class="mx-auto max-w-7xl px-6">
+        <h2 class="text-center text-3xl md:text-4xl font-extrabold tracking-tight">What Our Customers Say</h2>
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <blockquote class="rounded-3xl border p-6 shadow-sm ring-stroke" style="background:var(--card)">
+            <p class="italic text-[color:var(--muted)]">"The hibiscus is 🔥 — tastes great and feels great."</p>
+            <footer class="mt-4 text-right font-bold">— Jasmine</footer>
+          </blockquote>
+          <blockquote class="rounded-3xl border p-6 shadow-sm ring-stroke" style="background:var(--card)">
+            <p class="italic text-[color:var(--muted)]">"Clean design, fast shipping, quality product."</p>
+            <footer class="mt-4 text-right font-bold">— Andre</footer>
+          </blockquote>
+          <blockquote class="rounded-3xl border p-6 shadow-sm ring-stroke" style="background:var(--card)">
+            <p class="italic text-[color:var(--muted)]">"My go‑to evening tea now."</p>
+            <footer class="mt-4 text-right font-bold">— Taylor</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter" class="py-20" style="background:var(--card)">
+      <div class="mx-auto max-w-7xl px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Get wellness tips & offers</h2>
+        <p class="mx-auto mt-2 max-w-2xl text-[color:var(--muted)]">Join our email list for gentle reminders and exclusive deals.</p>
+        <form class="mx-auto mt-6 flex max-w-xl flex-col gap-3 sm:flex-row">
+          <input type="email" required placeholder="Enter your email address" class="w-full rounded-xl border px-4 py-3 outline-none transition focus:ring-2" style="border-color:var(--stroke); background:var(--bg); color:var(--text); --tw-ring-color:var(--primary)">
+          <button type="submit" class="rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--primary)] px-6 py-3 font-semibold text-white shadow hover:brightness-110">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20">
+      <div class="mx-auto max-w-7xl px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Get in Touch</h2>
+        <p class="mx-auto mt-2 max-w-2xl text-[color:var(--muted)]">Have questions or ready to place an order? We're here to help you on your wellness journey.</p>
+        <div class="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2">
+          <div class="rounded-2xl border p-6 ring-stroke" style="background:var(--card)">
+            <i data-lucide="phone" class="mx-auto h-7 w-7 text-[color:var(--accent)]"></i>
+            <p class="mt-2 font-semibold">Phone</p>
+            <a href="tel:713-382-6599" class="text-lg font-bold text-[color:var(--accent)] hover:underline">713-382-6599</a>
+          </div>
+          <div class="rounded-2xl border p-6 ring-stroke" style="background:var(--card)">
+            <i data-lucide="mail" class="mx-auto h-7 w-7 text-[color:var(--accent)]"></i>
+            <p class="mt-2 font-semibold">Email</p>
+            <a href="mailto:kingsberryhealth@gmail.com" class="text-lg font-bold text-[color:var(--accent)] hover:underline">kingsberryhealth@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t py-8 ring-stroke" style="background:var(--bg); color:var(--muted)">
+    <div class="mx-auto max-w-7xl px-6 text-center">
+      <div class="mb-3 flex justify-center gap-5 text-[color:var(--text)]">
+        <a href="#" class="transition hover:text-[var(--accent)]"><i data-lucide="facebook"></i></a>
+        <a href="#" class="transition hover:text-[var(--accent)]"><i data-lucide="instagram"></i></a>
+        <a href="#" class="transition hover:text-[var(--accent)]"><i data-lucide="twitter"></i></a>
+      </div>
+      <p>© <span id="year"></span> Kingsberry Health & Wellness. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function renderIcons(){ try{ lucide.createIcons(); }catch(e){} } renderIcons();
+    const mobileBtn=document.getElementById('mobile-menu-button');
+    const mobileMenu=document.getElementById('mobile-menu');
+    mobileBtn?.addEventListener('click',()=>mobileMenu.classList.toggle('hidden'));
+    const htmlEl=document.documentElement; const savedTheme=localStorage.getItem('theme');
+    if(savedTheme==='dark' || savedTheme==='light'){ htmlEl.classList.remove('light','dark'); htmlEl.classList.add(savedTheme); }
+    else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ htmlEl.classList.remove('light'); htmlEl.classList.add('dark'); }
+    document.getElementById('theme-toggle')?.addEventListener('click',()=>{ const next=htmlEl.classList.contains('dark')?'light':'dark'; htmlEl.classList.remove('light','dark'); htmlEl.classList.add(next); localStorage.setItem('theme',next); renderIcons(); });
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click',(e)=>{ const href=a.getAttribute('href'); if(href && href.length>1){ e.preventDefault(); document.querySelector(href)?.scrollIntoView({behavior:'smooth', block:'start'}); mobileMenu?.classList.add('hidden'); } }); });
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>

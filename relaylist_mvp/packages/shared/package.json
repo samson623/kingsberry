@@ -1,0 +1,16 @@
+{
+  "name": "@relaylist/shared",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "rimraf": "^6.0.1",
+    "zod": "^3.23.8"
+  }
+}
